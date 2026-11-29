@@ -48,7 +48,7 @@ Total cost: **₹0**.
 ## 📁 Project Structure
 
 ```
-Final year AI based interview question generator/
+Final year AI based study material generator/
 ├── client/                              # React + Vite frontend
 │   ├── index.html
 │   ├── package.json
@@ -122,7 +122,7 @@ Final year AI based interview question generator/
 ### 1. Clone / open this folder
 
 ```powershell
-cd "Final year AI based interview question generator"
+cd "Final year AI based study material generator"
 ```
 
 ### 2. Backend setup
