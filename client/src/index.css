@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium transition active:scale-[.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white hover:bg-brand-600 shadow-sm;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-700;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800;
+  }
+  .card {
+    @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm min-w-0 max-w-full;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent;
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1;
+  }
+  .prose-doc {
+    @apply max-w-full min-w-0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .prose-doc h1, .prose-doc h2, .prose-doc h3 { @apply font-bold mt-4 mb-2 break-words; }
+  .prose-doc h1 { @apply text-2xl; }
+  .prose-doc h2 { @apply text-xl; }
+  .prose-doc h3 { @apply text-lg; }
+  .prose-doc ul { @apply list-disc pl-6 my-2 break-words; }
+  .prose-doc ol { @apply list-decimal pl-6 my-2 break-words; }
+  .prose-doc li { @apply break-words; }
+  .prose-doc p { @apply my-2 leading-relaxed break-words; }
+  .prose-doc pre {
+    @apply my-3 max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-lg bg-slate-50 dark:bg-slate-900 p-3 text-sm;
+  }
+  .prose-doc code {
+    @apply px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-sm break-words whitespace-pre-wrap;
+  }
+  .prose-doc pre code { @apply bg-transparent px-0 py-0; }
+  .prose-doc strong { @apply font-semibold; }
+
+  /* Slim, modern scrollbar for chat & other scrollable panels.
+     - WebKit (Chrome / Edge / Safari): custom width, rounded thumb, hover state.
+     - Firefox: uses the native `scrollbar-width: thin` API. */
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.5) transparent; /* thumb / track */
+  }
+  .scroll-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb {
+    background-color: rgb(148 163 184 / 0.5); /* slate-400 @ 50% */
+    border-radius: 9999px;
+    transition: background-color 0.15s ease;
+  }
+  .scroll-slim::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(100 116 139 / 0.75); /* slate-500 @ 75% */
+  }
+  .dark .scroll-slim {
+    scrollbar-color: rgb(71 85 105 / 0.6) transparent;
+  }
+  .dark .scroll-slim::-webkit-scrollbar-thumb {
+    background-color: rgb(71 85 105 / 0.6); /* slate-600 */
+  }
+  .dark .scroll-slim::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(100 116 139 / 0.9); /* slate-500 */
+  }
+}
+
+/* AI typing dots */
+.typing span {
+  @apply inline-block w-1.5 h-1.5 mx-0.5 rounded-full bg-slate-400;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* Print-friendly export — used by Last Night Revision PDF export */
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+  .print\:hidden { display: none !important; }
+  .print-area, .print-area * { color: #000 !important; background: #fff !important; }
+  .print-area .card {
+    @apply border border-slate-300 shadow-none;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .print-area h1, .print-area h2, .print-area h3 {
+    page-break-after: avoid;
+  }
+}
